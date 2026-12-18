@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kova Studio — Sites Prontos à Venda</title>
+  <meta name="description"
+    content="Portfólio de sites profissionais prontos para assumir, personalizar e publicar em até 24 horas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Fundo Mapa Topográfico (integrado ao tema claro/escuro) -->
+  <div class="upw-bg-topo" aria-hidden="true">
+    <canvas></canvas>
+    <span class="upw-bg-topo__tag"></span>
+  </div>
+
+  <!-- PARTE 1: PRIMEIRA DOBRA -->
+  <div class="fold-shell" id="topo">
+    <!-- Cabeçalho -->
+    <header class="topbar">
+      <a href="#topo" class="brand" aria-label="Kova Studio — Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="2" />
+            <circle cx="12" cy="12" r="3.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Kova<span>Sites</span></span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="available-count">6 projetos disponíveis</span>
+        </span>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro"
+          title="Alternar tema">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-label" id="theme-label">Claro</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-sm" data-open-modal="bundle">
+          Montar pacote (-15%)
+        </button>
+      </div>
+    </header>
+
+    <!-- Dobra Principal -->
+    <main class="hero-fold">
+      <!-- Coluna Esquerda: Proposta de Valor + Botão Deslize -->
+      <section class="hero-copy" aria-labelledby="hero-title">
+        <div class="eyebrow">
+          <span>Vitrine de Ativos Digitais</span>
+          <span class="eyebrow-dot" aria-hidden="true">•</span>
+          <span>Transferência em 24h</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">
+          Sites prontos com design de estúdio, esperando o <span class="title-accent">seu domínio</span>.
+        </h1>
+
+        <p class="hero-subtitle">
+          Projetos completos que criei e estou disponibilizando para venda imediata.
+          Você recebe o código-fonte limpo, identidade adaptável e suporte para colocar no ar sem mensalidades.
+        </p>
+
+        <div class="metrics-strip" aria-label="Garantias do projeto">
+          <div class="metric-box">
+            <strong>96+</strong>
+            <span>Score PageSpeed</span>
+          </div>
+          <div class="metric-box">
+            <strong>100%</strong>
+            <span>Código e layout seus</span>
+          </div>
+          <div class="metric-box">
+            <strong>24h</strong>
+            <span>Entrega e publicação</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <!-- Botão Deslize para Confirmar: leva ao catálogo completo na Parte 2 -->
+          <a class="upw-btn-slide" href="#catalogo" draggable="false"
+            aria-label="Deslize ou pressione Enter: Venha conhecer mais">
+            <span class="upw-btn-slide__fill" aria-hidden="true"></span>
+            <span class="upw-btn-slide__label" aria-hidden="true">
+              <span class="upw-btn-slide__text" data-short="Conhecer mais">Venha conhecer mais</span>
+            </span>
+            <span class="upw-btn-slide__done" aria-hidden="true">Catálogo aberto!</span>
+            <span class="upw-btn-slide__knob" aria-hidden="true">
+              <svg class="upw-btn-slide__go" viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              <svg class="upw-btn-slide__ok" viewBox="0 0 24 24">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+          </a>
+
+          <a href="#" id="whatsapp-direct-link" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            Negociar no WhatsApp
+          </a>
+        </div>
+
+        <p class="trust-footnote">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          Arraste o botão acima para explorar todos os sites com prévias visuais ou fale direto comigo.
+        </p>
+      </section>
+
+      <!-- Coluna Direita: Vitrine Interativa em Destaque -->
+      <section class="showcase" aria-label="Destaques rápidos">
+        <div class="site-tabs" role="tablist" aria-label="Selecione um site em destaque">
+          <!-- Gerado via app.js -->
+        </div>
+
+        <article class="showcase-card" role="tabpanel" id="site-detail-panel">
+          <div class="preview-chrome">
+            <div class="chrome-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="chrome-url">
+              <span class="lock-icon" aria-hidden="true">🔒</span>
+              <span id="preview-domain">finflow.app.br</span>
+            </div>
+
+            <div class="viewport-switch" role="group" aria-label="Modo de visualização">
+              <button type="button" class="vp-btn is-active" data-vp="desktop">Desktop</button>
+              <button type="button" class="vp-btn" data-vp="mobile">Mobile</button>
+            </div>
+          </div>
+
+          <div class="preview-stage" id="preview-stage">
+            <div class="preview-device" id="preview-device"></div>
+          </div>
+
+          <div class="card-footer">
+            <div class="card-head">
+              <div class="card-titles">
+                <div class="card-badges">
+                  <span class="cat-badge" id="site-category">SaaS &amp; Finanças</span>
+                  <span class="stack-text" id="site-stack">Next.js • Tailwind • SEO</span>
+                </div>
+                <h2 class="site-name" id="site-name">FinFlow — Landing Page SaaS B2B</h2>
+              </div>
+
+              <div class="price-block">
+                <span class="price-old" id="site-old-price">R$ 2.600</span>
+                <strong class="price-current" id="site-price">R$ 1.890</strong>
+              </div>
+            </div>
+
+            <p class="site-summary" id="site-summary"></p>
+
+            <div class="deliverables-row">
+              <div class="deliverables-pills" id="site-includes"></div>
+              <button type="button" class="btn-inline" id="inline-buy-btn">
+                Quero este →
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Rodapé da 1ª dobra -->
+    <footer class="fold-footer">
+      <span>Pagamento via Pix, cartão ou transferência • Contrato simples de cessão de código</span>
+      <a href="#catalogo" class="fold-scroll-link">Ver galeria completa abaixo ↓</a>
+    </footer>
+  </div>
+
+  <!-- PARTE 2: GALERIA COMPLETA DE SITES DISPONÍVEIS -->
+  <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+    <div class="catalog-shell">
+      <div class="catalog-header">
+        <div class="catalog-heading">
+          <div class="eyebrow">
+            <span>Galeria Completa</span>
+            <span class="eyebrow-dot" aria-hidden="true">•</span>
+            <span id="catalog-count-badge">6 sites disponíveis</span>
+          </div>
+          <h2 id="catalog-title" class="catalog-title">
+            Escolha o site ideal para o <span class="title-accent">seu negócio</span>.
+          </h2>
+          <p class="catalog-subtitle">
+            Veja as prévias visuais de cada projeto disponível. Clique em qualquer layout para ampliar a visualização ou
+            selecione direto para montar seu pacote com desconto.
+          </p>
+        </div>
+
+        <div class="catalog-filters" role="group" aria-label="Filtrar sites por categoria">
+          <!-- Gerado via app.js -->
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- Cards com fotos/prévias visuais gerados via app.js -->
+      </div>
+
+      <div class="catalog-bottom-bar">
+        <div class="bottom-bar-copy">
+          <strong>Quer levar mais de um projeto?</strong>
+          <span>Monte um pacote com 2 ou mais sites e garanta 15% de desconto na hora.</span>
+        </div>
+        <div class="bottom-bar-actions">
+          <button type="button" class="btn btn-primary" data-open-modal="bundle">
+            Montar pacote (-15%)
+          </button>
+          <a href="#topo" class="btn btn-secondary">
+            Voltar ao topo ↑
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Prévia Ampliada (Foto do Site) -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden>
+    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Fechar prévia">
+        ✕
+      </button>
+
+      <div class="lightbox-head">
+        <div>
+          <span class="modal-eyebrow" id="lightbox-category">Categoria</span>
+          <h2 id="lightbox-title" class="modal-title">Nome do Site</h2>
+        </div>
+        <div class="price-block">
+          <span class="price-old" id="lightbox-old-price">R$ 0</span>
+          <strong class="price-current" id="lightbox-price">R$ 0</strong>
+        </div>
+      </div>
+
+      <div class="lightbox-frame" id="lightbox-frame">
+        <!-- Prévia ampliada do site -->
+      </div>
+
+      <div class="lightbox-footer">
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-primary" id="lightbox-buy-btn">
+            Reservar este site →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Proposta / Pacote -->
+  <div class="modal-backdrop" id="proposal-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fechar">
+        ✕
+      </button>
+
+      <span class="modal-eyebrow">Reserva &amp; Negociação</span>
+      <h2 id="modal-title" class="modal-title">Solicitar transferência</h2>
+      <p class="modal-desc">
+        Selecione um ou mais sites abaixo. Levando <strong>2 ou mais projetos</strong>, você ganha <strong>15% de
+          desconto</strong> automático.
+      </p>
+
+      <form id="proposal-form" class="modal-form">
+        <div class="checklist-box" id="modal-checklist" role="group" aria-label="Escolha os sites"></div>
+
+        <div class="modal-total-bar">
+          <div>
+            <span class="total-label">Total estimado</span>
+            <small class="discount-note" id="modal-discount-note"></small>
+          </div>
+          <strong class="total-value" id="modal-total-value">R$ 0</strong>
+        </div>
+
+        <label class="field">
+          <span>Seu nome</span>
+          <input type="text" id="form-name" name="name" placeholder="Ex: Marina Costa" required />
+        </label>
+
+        <label class="field">
+          <span>Ajuste desejado (opcional)</span>
+          <input type="text" id="form-notes" name="notes"
+            placeholder="Ex: Trocar paleta de cores e publicar no meu domínio" />
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary btn-full">
+            Enviar proposta no WhatsApp →
+          </button>
+          <button type="button" class="btn btn-ghost btn-full" id="copy-proposal">
+            Copiar resumo da proposta
+          </button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
